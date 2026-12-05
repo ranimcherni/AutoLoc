@@ -1,5 +1,7 @@
 package esprit.tn.ranimcherni4cce2.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -8,6 +10,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -20,6 +23,7 @@ public class Contrat {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long idContrat;
 
     private LocalDate dateSignature;
@@ -29,9 +33,34 @@ public class Contrat {
 
     private boolean valide;
 
+    @JsonIgnoreProperties("contrat")
     @OneToOne(mappedBy = "contrat")
     private Reservation reservation;
 
-    @OneToMany(mappedBy = "contrat")
-    private Set<Paiement> paiements;
+    @JsonIgnoreProperties("contrat")
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Paiement> paiements = new HashSet<>();
+
+    // Méthodes de synchronisation bidirectionnelle
+    public void addPaiement(Paiement paiement) {
+        if (this.paiements == null) {
+            this.paiements = new HashSet<>();
+        }
+        this.paiements.add(paiement);
+        paiement.setContrat(this);
+    }
+
+    public void removePaiement(Paiement paiement) {
+        if (this.paiements != null) {
+            this.paiements.remove(paiement);
+        }
+        paiement.setContrat(null);
+    }
+
+    public void assignReservation(Reservation reservation) {
+        this.reservation = reservation;
+        if (reservation != null && reservation.getContrat() != this) {
+            reservation.setContrat(this);
+        }
+    }
 }
