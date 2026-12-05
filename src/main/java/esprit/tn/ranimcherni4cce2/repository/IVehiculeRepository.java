@@ -81,6 +81,6 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // J8 : nombre de véhicules par agence
     @Query("SELECT new esprit.tn.ranimcherni4cce2.web.dto.NbVehiculesAgenceDTO(a.nom, COUNT(v)) " +
-            "FROM Vehicule v JOIN v.agence a GROUP BY a.nom")
+            "FROM Agence a LEFT JOIN a.vehicules v GROUP BY a.idAgence, a.nom")
     List<NbVehiculesAgenceDTO> countVehiculesParAgence();
 }

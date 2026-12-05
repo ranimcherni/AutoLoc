@@ -103,32 +103,32 @@ public class VehiculeController {
 
     @Operation(summary = "K1 - Véhicules par marque")
     @GetMapping("marque/{marque}")
-    public List<VehiculeResponseDTO> findByMarque(@PathVariable String marque) {
+    public List<VehiculeResumeDTO> findByMarque(@PathVariable String marque) {
         return vehiculeServices.findByMarque(marque);
     }
 
     @Operation(summary = "K2 - Véhicules par catégorie et statut")
     @GetMapping("categorie/{categorie}/statut/{statut}")
-    public List<VehiculeResponseDTO> findByCategorieAndStatut(@PathVariable CategorieVehicule categorie,
+    public List<VehiculeResumeDTO> findByCategorieAndStatut(@PathVariable CategorieVehicule categorie,
                                                               @PathVariable StatutVehicule statut) {
         return vehiculeServices.findByCategorieAndStatut(categorie, statut);
     }
 
     @Operation(summary = "K3 - Véhicules dont le tarif est entre min et max (tri croissant)")
     @GetMapping("tarif/{min}/{max}")
-    public List<VehiculeResponseDTO> findByTarifEntre(@PathVariable BigDecimal min, @PathVariable BigDecimal max) {
+    public List<VehiculeResumeDTO> findByTarifEntre(@PathVariable BigDecimal min, @PathVariable BigDecimal max) {
         return vehiculeServices.findByTarifEntre(min, max);
     }
 
     @Operation(summary = "K4 - Véhicules dont le modèle contient un mot-clé")
     @GetMapping("modele/{motCle}")
-    public List<VehiculeResponseDTO> findByModeleContenant(@PathVariable String motCle) {
+    public List<VehiculeResumeDTO> findByModeleContenant(@PathVariable String motCle) {
         return vehiculeServices.findByModeleContenant(motCle);
     }
 
     @Operation(summary = "K5 - Véhicules d'une liste de catégories (ex : SUV,BERLINE)")
     @GetMapping("categories/{categories}")
-    public List<VehiculeResponseDTO> findByCategories(@PathVariable List<CategorieVehicule> categories) {
+    public List<VehiculeResumeDTO> findByCategories(@PathVariable List<CategorieVehicule> categories) {
         return vehiculeServices.findByCategories(categories);
     }
 
@@ -146,19 +146,19 @@ public class VehiculeController {
 
     @Operation(summary = "K8 - Les 3 véhicules les moins chers")
     @GetMapping("top3-moins-chers")
-    public List<VehiculeResponseDTO> findTop3MoinsChers() {
+    public List<VehiculeResumeDTO> findTop3MoinsChers() {
         return vehiculeServices.findTop3MoinsChers();
     }
 
     @Operation(summary = "K9 - Véhicules d'une agence")
     @GetMapping("agence/{agenceId}")
-    public List<VehiculeResponseDTO> findByAgence(@PathVariable Long agenceId) {
+    public List<VehiculeResumeDTO> findByAgence(@PathVariable Long agenceId) {
         return vehiculeServices.findByAgence(agenceId);
     }
 
     @Operation(summary = "K10 - Véhicules sans agence")
     @GetMapping("sans-agence")
-    public List<VehiculeResponseDTO> findSansAgence() {
+    public List<VehiculeResumeDTO> findSansAgence() {
         return vehiculeServices.findSansAgence();
     }
 
