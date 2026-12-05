@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class VehiculeService {
 
-    @Scheduled(fixedDelay = 6000)
+    @Scheduled(cron = "* * * * * *")
     public void alert() {
         log.info("alert");
     }
